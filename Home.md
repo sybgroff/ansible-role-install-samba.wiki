@@ -1,16 +1,16 @@
 Vou adicionar o passo a passo:
 
-* - Instalação do ansible:
+*  Instalação do ansible:
 
 `sudo add-apt-repository ppa:ansible/ansible`
 
 `sudo apt-get install ansible`
 
-* - Instalação do vagrant:
+* Instalação do vagrant:
 
 `sudo apt-get install vagrant`
 
-* - Arquivos importantes:
+* Arquivos importantes:
 
 1. ansible.cfg:
 
@@ -23,7 +23,7 @@ Vou adicionar o passo a passo:
 
 `roles_path = ./roles`
 
-1. hosts:
+2. hosts:
 
 `# This is the default ansible 'hosts' file.`
 
@@ -38,15 +38,15 @@ Vou adicionar o passo a passo:
 `ansible_ssh_private_key_file="~/.vagrant.d/insecure_private_key"`
 
 
-* - Fazer download da VM:
+* Fazer download da VM:
 
 `ansible-galaxy init syb.samba`
 
-* - Iniciando a VM:
+* Iniciando a VM:
 
 `vagrant init`
 
-* - Teste da VM:
+* Teste da VM:
 
 `vagrant up`
 
@@ -54,7 +54,7 @@ Vou adicionar o passo a passo:
 
 OBS: foi preciso instalar o VirtualBox
 
-* - Configuração da VM:
+* Configuração da VM:
 
 Vagrantfile:
 
@@ -89,21 +89,21 @@ Vagrantfile:
 `end`
 
 
-* - Teste de novo da VM:
+* Teste de novo da VM:
 
 `vagrant up`
 
 `vagrant ssh`
 
-* - Se quiser remover (e depois recriar com o `up`):
+* Se quiser remover (e depois recriar com o `up`):
 
 `vagrant destroy -f`
 
-* - Clonando o projeto:
+* Clonando o projeto:
 
 `git clone https://github.com/uspdev/ansible-role-install-samba.git`
 
-* - Criando o playbook:
+* Criando o playbook:
 
 playbook.yml:
 
@@ -123,7 +123,7 @@ playbook.yml:
 
 
 
-* - Aplicando o playbook:
+* Aplicando o playbook:
 
 `ansible-playbook playbook.yml`
 
