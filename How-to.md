@@ -58,35 +58,35 @@ OBS: foi preciso instalar o VirtualBox
 
 3. Vagrantfile:
 
-`Vagrant.configure(\"2\") do |config|`
+>Vagrant.configure("2") do |config|
 
-  `config.vm.define \"samba\" do |host|`
+>  config.vm.define "samba" do |host|
 
-    `host.vm.box = \"debian/stretch64\"`
+>    host.vm.box = "debian/stretch64"
 
-    `host.vm.network :private_network, ip: \"192.168.8.21\"`
+>    host.vm.network :private_network, ip: "192.168.8.21"
 
-    `config.ssh.insert_key = false # important`
+>    config.ssh.insert_key = false # important
 
-    `host.vm.provider :virtualbox do |v|`
+>    host.vm.provider :virtualbox do |v|
 
-      `v.name = \"samba\"`
+>      v.name = "samba"
 
-      `v.memory = 512`
+>      v.memory = 512
 
-      `v.cpus = 1`
+>      v.cpus = 1
 
-      `v.customize ["modifyvm", :id, "--natdnshostresolver1", "on"]`
+>      v.customize ["modifyvm", :id, "--natdnshostresolver1", "on"]
 
-      `v.customize ["modifyvm", :id, "--ioapic", "on"]`
+>      v.customize ["modifyvm", :id, "--ioapic", "on"]
 
-      `v.customize ["modifyvm", :id, "--natdnsproxy1", "on"]`
+>      v.customize ["modifyvm", :id, "--natdnsproxy1", "on"]
 
-    `end`
+>    end
 
-  `end`
+>  end
 
-`end`
+>end
 
 
 * Teste de novo da VM:
