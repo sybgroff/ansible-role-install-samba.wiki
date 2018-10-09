@@ -14,14 +14,14 @@ Vou adicionar o passo a passo:
 
 1. ansible.cfg:
 
-`# config file for ansible -- https://ansible.com/`
-`[defaults]`
+~~~~
+# config file for ansible -- https://ansible.com/
+[defaults]
 
-`host_key_checking = False`
-
-`inventory = ./hosts`
-
-`roles_path = ./roles`
+host_key_checking = False
+inventory = ./hosts
+roles_path = ./roles
+~~~~
 
 2. hosts:
 
@@ -34,7 +34,6 @@ samba ansible_ssh_host='192.168.8.21'
 ansible_user="vagrant"
 ansible_ssh_private_key_file="~/.vagrant.d/insecure_private_key"
 ~~~~
-
 
 * Fazer download da VM:
 
@@ -94,20 +93,18 @@ end
 
 4. playbook.yml:
 
-`- name: instalar samba`
+~~~~
+- name: instalar samba
+  become: yes
+  hosts: samba
 
-  `become: yes`
+  vars:
 
-  `hosts: samba`
+    install_samba_version: samba-4.8.2
 
-  `vars:`
-
-    `install_samba_version: samba-4.8.2`
-
-  `roles:`
-
-    `- ansible-role-install-samba`
-
+  roles:
+    - ansible-role-install-samba
+~~~~
 
 
 * Aplicando o playbook:
