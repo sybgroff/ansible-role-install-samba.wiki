@@ -56,7 +56,7 @@ OBS: foi preciso instalar o VirtualBox
 
 * Configuração da VM:
 
-Vagrantfile:
+3. Vagrantfile:
 
 `Vagrant.configure("2") do |config|`
 
@@ -105,7 +105,7 @@ Vagrantfile:
 
 * Criando o playbook:
 
-playbook.yml:
+4. playbook.yml:
 
 `- name: instalar samba`
 
