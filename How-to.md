@@ -1,4 +1,4 @@
-Vou adicionar o passo a passo:
+Vou adicionar o passo a passo, um exemplo de configuração:
 
 *  Instalação do ansible:
 
@@ -35,9 +35,13 @@ ansible_user="vagrant"
 ansible_ssh_private_key_file="~/.vagrant.d/insecure_private_key"
 ~~~~
 
+> Você pode trocar o _nome_ e o _IP_ do server por outro.
+
 * Fazer download da VM:
 
 `ansible-galaxy init syb.samba`
+
+> Aqui você pode alterar o nome de sua VM para _seu_username_._nome_do_server_
 
 * Iniciando a VM:
 
@@ -49,7 +53,7 @@ ansible_ssh_private_key_file="~/.vagrant.d/insecure_private_key"
 
 `vagrant ssh`
 
-OBS: foi preciso instalar o VirtualBox
+> OBS: foi preciso instalar o VirtualBox
 
 * Configuração da VM:
 
@@ -74,6 +78,8 @@ Vagrant.configure("2") do |config|
   end
 end
 ~~~~
+
+> Novamente, você insere o _nome_ e o _IP_ do server.
 
 * Teste de novo da VM:
 
@@ -106,6 +112,7 @@ end
     - ansible-role-install-samba
 ~~~~
 
+> Novamente, você insere o _nome_ do server.
 
 * Aplicando o playbook:
 
