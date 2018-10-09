@@ -25,17 +25,15 @@ Vou adicionar o passo a passo:
 
 2. hosts:
 
-`# This is the default ansible 'hosts' file.`
+~~~~
+# This is the default ansible 'hosts' file.
+[vagrant]
+samba ansible_ssh_host='192.168.8.21'
 
-`[vagrant]`
-
-`samba ansible_ssh_host='192.168.8.21'`
-
-`[vagrant:vars]`
-
-`ansible_user="vagrant"`
-
-`ansible_ssh_private_key_file="~/.vagrant.d/insecure_private_key"`
+[vagrant:vars]
+ansible_user="vagrant"
+ansible_ssh_private_key_file="~/.vagrant.d/insecure_private_key"
+~~~~
 
 
 * Fazer download da VM:
@@ -58,36 +56,25 @@ OBS: foi preciso instalar o VirtualBox
 
 3. Vagrantfile:
 
->Vagrant.configure("2") do |config|
+~~~~
+Vagrant.configure("2") do |config|
 
->  config.vm.define "samba" do |host|
+  config.vm.define "samba" do |host|
+    host.vm.box = "debian/stretch64"
+    host.vm.network :private_network, ip: "192.168.8.21"
+    config.ssh.insert_key = false # important
 
->    host.vm.box = "debian/stretch64"
-
->    host.vm.network :private_network, ip: "192.168.8.21"
-
->    config.ssh.insert_key = false # important
-
->    host.vm.provider :virtualbox do |v|
-
->      v.name = "samba"
-
->      v.memory = 512
-
->      v.cpus = 1
-
->      v.customize ["modifyvm", :id, "--natdnshostresolver1", "on"]
-
->      v.customize ["modifyvm", :id, "--ioapic", "on"]
-
->      v.customize ["modifyvm", :id, "--natdnsproxy1", "on"]
-
->    end
-
->  end
-
->end
-
+    host.vm.provider :virtualbox do |v|
+      v.name = "samba"
+      v.memory = 512
+      v.cpus = 1
+      v.customize ["modifyvm", :id, "--natdnshostresolver1", "on"]
+      v.customize ["modifyvm", :id, "--ioapic", "on"]
+      v.customize ["modifyvm", :id, "--natdnsproxy1", "on"]
+    end
+  end
+end
+~~~~
 
 * Teste de novo da VM:
 
